@@ -3,6 +3,8 @@ baseDomain: mine.gistory.me.kr
 
 minecraft:
   eula: true
+  # Minecraft 26.x needs Java 25.
+  image: itzg/minecraft-server:java25
 
 ingress:
   tls:
