@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: mine-easy
+  namespace: argocd
+spec:
+  destination:
+    namespace: minecraft
+    server: https://kubernetes.default.svc
+  project: default
+  sources:
+    - repoURL: https://github.com/tkjftkjf/mine-easy
+      path: charts/mine-easy
+      targetRevision: v0.1.1
+      helm:
+        releaseName: mine-easy
+        valueFiles:
+          - $value/services/mine-easy/values.yaml
+    - repoURL: https://github.com/tkjftkjf/tkjf-infra
+      targetRevision: HEAD
+      ref: value
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true

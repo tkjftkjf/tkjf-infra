@@ -1,0 +1,16 @@
+# On first start the web creates Secret mine-easy-admin and prints the initial password once in its pod log.
+baseDomain: mine.gistory.me.kr
+
+minecraft:
+  eula: true
+
+ingress:
+  tls:
+    # Issued by cert-manager/certifications/minecraft.yaml and reflected into minecraft.
+    existingSecret: mine-gistory-me-kr
+
+router:
+  service:
+    # The home router forwards external TCP 25565 to this NodePort.
+    type: NodePort
+    nodePort: 31355
